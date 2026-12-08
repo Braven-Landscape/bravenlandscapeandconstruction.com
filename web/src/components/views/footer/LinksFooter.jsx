@@ -84,6 +84,10 @@ const LinkFooter = ({
         label: 'Find Us Online',
         link: '/find-us-online/',
       },
+      {
+        label: 'Gallery',
+        link: '/gallery/',
+      },
     ],
     col2: [
       {
@@ -275,6 +279,15 @@ const LinkFooter = ({
                     className={`text-base break-all ${settings.linkColor} ${settings.linkColorHover}`}
                   >
                     {links.col1[4].label}
+                  </Link>
+                </li>
+
+                <li>
+                  <Link
+                    to={links.col1[5].link}
+                    className={`text-base break-all ${settings.linkColor} ${settings.linkColorHover}`}
+                  >
+                    {links.col1[5].label}
                   </Link>
                 </li>
               </ul>

@@ -25,6 +25,7 @@ const navLinksDesktop = [
   { name: 'Plympton Office', to: '/' },
   { name: 'East Bridgewater Office', to: '/east-bridgewater-ma/' },
   { name: 'Our Services', to: '/services/' },
+  { name: 'Gallery', to: '/gallery/' },
 ];
 
 const navLinksMobile = [
@@ -32,6 +33,7 @@ const navLinksMobile = [
   { name: 'Plympton Office', to: '/' },
   { name: 'East Bridgewater Office', to: '/east-bridgewater-ma/' },
   { name: 'Services', to: '/services/' },
+  { name: 'Gallery', to: '/gallery/' },
   { name: 'Contact Us', to: '/contact/' },
 ];
 
