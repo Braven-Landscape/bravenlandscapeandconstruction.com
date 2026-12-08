@@ -17,15 +17,15 @@ const groups = [
     caption: 'Another project in Pembroke.',
     photos: [
       {
-        name: 'pembroke-backyard-deck-stairs-timber-steps-before',
+        name: 'pembroke-timber-steps-below-back-deck',
         alt: 'Old timber steps and a planting bed below a back deck',
       },
       {
-        name: 'pembroke-paver-patio-granite-steps-in-progress',
+        name: 'pembroke-pavers-below-granite-steps-block-wall',
         alt: 'Pavers being laid below new granite steps and a block wall',
       },
       {
-        name: 'pembroke-granite-steps-paver-landing-in-progress',
+        name: 'pembroke-granite-steps-paver-landing-from-above',
         alt: 'Granite steps over a paver landing, seen from above',
       },
       {
@@ -44,11 +44,11 @@ const groups = [
     caption: 'Sod and gravel work in Hingham.',
     photos: [
       {
-        name: 'hingham-backyard-graded-before-sod',
+        name: 'hingham-backyard-bare-soil',
         alt: 'Backyard cleared down to bare soil',
       },
       {
-        name: 'hingham-fenced-backyard-graded-before-sod',
+        name: 'hingham-fenced-backyard-bare-soil',
         alt: 'Fenced backyard cleared down to bare soil',
       },
       {
@@ -95,7 +95,7 @@ const groups = [
         alt: 'Crew setting a string line along a garden bed',
       },
       {
-        name: 'crew-digging-out-lawn-for-walkway',
+        name: 'crew-digging-up-lawn-near-side-door',
         alt: 'Crew digging up lawn near a side door',
       },
       {
@@ -122,7 +122,7 @@ const GalleryPage = () => {
       }
       imgHeroBg: file(
         relativePath: {
-          eq: "assets/images/gallery/front-yard-paver-walkway-granite-steps.jpg"
+          eq: "assets/images/gallery/pembroke-paver-patio-granite-steps-block-wall.jpg"
         }
       ) {
         childImageSharp {
@@ -147,12 +147,12 @@ const GalleryPage = () => {
       }
       videoPoster: file(
         relativePath: {
-          eq: "assets/images/gallery/curved-paver-walkway-along-house.jpg"
+          eq: "assets/images/gallery-video/paver-walkway-video-poster.jpg"
         }
       ) {
         publicURL
       }
-      video: file(relativePath: { eq: "assets/videos/braven-job-site-video.mp4" }) {
+      video: file(relativePath: { eq: "assets/videos/paver-patio-fire-pit-walkway-video.mp4" }) {
         publicURL
         size
       }
@@ -212,7 +212,7 @@ const GalleryPage = () => {
       <SEO title={seo.title} description={seo.description} canonical={seo.slug} />
       <HeaderPage
         imgHeroBg={imgHeroBg}
-        altText="Front of a house with a paver walkway, granite steps and mulch"
+        altText="Paver patio with granite steps and capped block walls beside a driveway"
         headerText="Project Gallery"
         subheaderText="Photos and a video of our landscaping and hardscape work"
       />
@@ -272,6 +272,10 @@ const GalleryPage = () => {
             >
               Video
             </h3>
+            <p className="mt-2 text-lg text-gray-500">
+              A walk along new paver walkways and a round paver patio with a
+              stone fire pit.
+            </p>
             <div className="mt-6 max-w-md">
               {/* preload="none": the video file is only fetched when the visitor presses play */}
               <video
@@ -279,8 +283,9 @@ const GalleryPage = () => {
                 playsInline
                 preload="none"
                 poster={data.videoPoster.publicURL}
-                width="720"
-                height="960"
+                width="540"
+                height="720"
+                aria-label="Video walking along new paver walkways and a round paver patio with a stone fire pit"
                 className="w-full h-auto rounded-lg shadow-lg bg-gray-800"
               >
                 <source src={data.video.publicURL} type="video/mp4" />
