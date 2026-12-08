@@ -280,6 +280,7 @@ const GalleryPage = () => {
               {/* preload="none": the video file is only fetched when the visitor presses play */}
               <video
                 controls
+                muted
                 playsInline
                 preload="none"
                 poster={data.videoPoster.publicURL}

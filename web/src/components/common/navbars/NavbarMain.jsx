@@ -14,7 +14,7 @@ const settings = {
   textColorHover: 'hover:text-accent',
   textColorActive: 'text-primary-light',
   textColorActiveHover: 'hover:text-primary',
-  textSize: 'text-lg',
+  textSize: 'text-base lg:text-lg',
   textSizeMobile: 'text-xl',
   textWeight: 'font-medium',
   btnLink: '/contact/',
@@ -118,7 +118,7 @@ const NavbarMain = () => {
                   </NavLogo>
                 </div>
                 <div className="hidden sm:block sm:ml-6 lg:mx-auto self-center">
-                  <div className="flex space-x-6">
+                  <div className="flex space-x-4 lg:space-x-6">
                     {navLinksDesktop.map((item, index) => (
                       <Link
                         key={index}
