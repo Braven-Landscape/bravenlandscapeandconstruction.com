@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { graphql, useStaticQuery } from 'gatsby';
 import { GatsbyImage } from 'gatsby-plugin-image';
 
@@ -7,6 +7,7 @@ import SEO from '../components/common/Seo';
 import HeaderPage from '../components/layouts/HeroPage';
 import Container from '../components/layouts/Container';
 import Cta from '../components/views/home/Cta';
+import Lightbox from '../components/common/Lightbox';
 
 // Photo groups, in page order. `name` is the file name (no extension) in
 // src/assets/images/gallery/. Captions come only from the client's notes.
@@ -142,6 +143,12 @@ const GalleryPage = () => {
               layout: CONSTRAINED
               placeholder: BLURRED
             )
+            full: gatsbyImageData(
+              width: 1600
+              quality: 80
+              layout: CONSTRAINED
+              placeholder: BLURRED
+            )
           }
         }
       }
@@ -166,6 +173,72 @@ const GalleryPage = () => {
     imagesByName[node.name] = node;
   });
   const videoSizeMb = (data.video.size / (1024 * 1024)).toFixed(1);
+
+  // Lightbox state (the agency's shared gallery pattern: one lightbox that
+  // steps through every photo on the page, across the groups).
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  // Every photo in page order, in the shape the Lightbox takes.
+  const allImages = useMemo(
+    () =>
+      groups.reduce(
+        (list, group) =>
+          list.concat(
+            group.photos.map((photo) => ({
+              full: imagesByName[photo.name].childImageSharp.full,
+              thumbAlt: photo.alt,
+              url: imagesByName[photo.name].publicURL,
+            }))
+          ),
+        []
+      ),
+    [data]
+  );
+
+  // Position of a photo in allImages, from its group and its place in the group.
+  const getGlobalIndex = (groupIndex, imageIndex) => {
+    let globalIndex = 0;
+    for (let i = 0; i < groupIndex; i += 1) {
+      globalIndex += groups[i].photos.length;
+    }
+    return globalIndex + imageIndex;
+  };
+
+  // Opening adds one history entry, so the browser's or phone's back action
+  // closes the photo and stays on the gallery page.
+  const openLightbox = (groupIndex, imageIndex) => {
+    setCurrentImageIndex(getGlobalIndex(groupIndex, imageIndex));
+    setLightboxOpen(true);
+    window.history.pushState({ galleryPhotoOpen: true }, '');
+  };
+
+  const closeLightbox = () => {
+    if (window.history.state && window.history.state.galleryPhotoOpen) {
+      // Remove the entry added on open; the popstate handler below closes it.
+      window.history.back();
+    } else {
+      setLightboxOpen(false);
+    }
+  };
+
+  useEffect(() => {
+    const onPopState = () => setLightboxOpen(false);
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const goToNext = () => {
+    if (currentImageIndex < allImages.length - 1) {
+      setCurrentImageIndex((prev) => prev + 1);
+    }
+  };
+
+  const goToPrev = () => {
+    if (currentImageIndex > 0) {
+      setCurrentImageIndex((prev) => prev - 1);
+    }
+  };
 
   const location = {
     street: '87 County Rd',
@@ -228,7 +301,7 @@ const GalleryPage = () => {
             </p>
           </div>
 
-          {groups.map((group) => (
+          {groups.map((group, groupIndex) => (
             <section
               key={group.id}
               aria-labelledby={`gallery-${group.id}`}
@@ -242,13 +315,15 @@ const GalleryPage = () => {
               </h3>
               <p className="mt-2 text-lg text-gray-500">{group.caption}</p>
               <ul className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {group.photos.map((photo) => {
+                {group.photos.map((photo, imageIndex) => {
                   const file = imagesByName[photo.name];
                   return (
                     <li key={photo.name}>
-                      <a
-                        href={file.publicURL}
-                        className="block overflow-hidden rounded-lg shadow-lg bg-gray-100 focus:outline-none focus:ring-4 focus:ring-accent hover:opacity-90"
+                      <button
+                        type="button"
+                        onClick={() => openLightbox(groupIndex, imageIndex)}
+                        aria-label={`View ${photo.alt} in lightbox`}
+                        className="block w-full text-left cursor-pointer overflow-hidden rounded-lg shadow-lg bg-gray-100 focus:outline-none focus:ring-4 focus:ring-accent hover:opacity-90"
                       >
                         <GatsbyImage
                           image={file.childImageSharp.gatsbyImageData}
@@ -257,7 +332,7 @@ const GalleryPage = () => {
                           objectFit="cover"
                           loading="lazy"
                         />
-                      </a>
+                      </button>
                     </li>
                   );
                 })}
@@ -306,6 +381,16 @@ const GalleryPage = () => {
         </Container>
       </div>
       <Cta phone={location.phone} />
+
+      {/* Lightbox: navigates across all groups */}
+      <Lightbox
+        images={allImages}
+        currentIndex={currentImageIndex}
+        isOpen={lightboxOpen}
+        onClose={closeLightbox}
+        onNext={goToNext}
+        onPrev={goToPrev}
+      />
     </Layout>
   );
 };
