@@ -2,10 +2,11 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Helmet from 'react-helmet';
 import { useStaticQuery, graphql } from 'gatsby';
-import ogLogo from '../../assets/graphics/braven-landscape-construction-plympton-ma-logo.png';
 
-// Absolute URL of the existing logo file (webpack-hashed path on the live host).
-const ogImage = `https://bravenlandscapeconstruction.com${ogLogo}`;
+// Absolute URL of the existing logo, copied to web/static/ (served as-is; the
+// SVG plugin claims every import from src/assets/, so it cannot be imported).
+const ogImage =
+  'https://bravenlandscapeconstruction.com/braven-landscape-construction-plympton-ma-logo.png';
 
 const SEO = ({ lang, title, description, canonical, image, children }) => {
   const data = useStaticQuery(graphql`
